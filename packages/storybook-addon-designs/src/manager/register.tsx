@@ -10,7 +10,7 @@ import { Wrapper } from "./containers/Wrapper";
 
 const DEFAULT_TAB_NAME = "Design";
 
-export function register(renderTarget: "panel" | "tab") {
+export function register() {
   addons.register(AddonName, (api) => {
     const title = function () {
       const param = useParameter<Config | Config[] | undefined>(ParameterName);
@@ -30,40 +30,19 @@ export function register(renderTarget: "panel" | "tab") {
       return (param.name || DEFAULT_TAB_NAME) + " (1)";
     };
 
-    if (renderTarget === "tab") {
-      addons.add(PanelName, {
-        title: DEFAULT_TAB_NAME,
-        render({ active }) {
-          if (!active) {
-            // NOTE: Return type of render is `ReactElement`, hence returning `null` causes
-            //       type error. I'm using `<noscript>` in place of `null`.
-            return <noscript />;
-          }
-
-          return (
+    addons.add(PanelName, {
+      type: types.PANEL,
+      title,
+      paramKey: ParameterName,
+      render({ active }) {
+        return (
+          <AddonPanel active={!!active}>
             <ErrorBoundary>
-              <Wrapper active />
+              <Wrapper active={!!active} />
             </ErrorBoundary>
-          );
-        },
-        type: types.TAB,
-        paramKey: ParameterName,
-      });
-    } else {
-      addons.add(PanelName, {
-        type: types.PANEL,
-        title,
-        paramKey: ParameterName,
-        render({ active }) {
-          return (
-            <AddonPanel active={!!active}>
-              <ErrorBoundary>
-                <Wrapper active={!!active} />
-              </ErrorBoundary>
-            </AddonPanel>
-          );
-        },
-      });
-    }
+          </AddonPanel>
+        );
+      },
+    });
   });
 }

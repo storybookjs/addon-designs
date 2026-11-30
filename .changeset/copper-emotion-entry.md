@@ -2,4 +2,4 @@
 "@storybook/addon-designs": major
 ---
 
-Import Emotion helpers from `storybook/theming/emotion`. This build requires Storybook 11. Bump the `storybook` peer dependency to 11 before releasing.
+Support Storybook 11 and drop Storybook 10. Emotion helpers now come from `storybook/theming/emotion`. Storybook 11 removed tab addons, so `renderTarget: "tab"` is ignored and the addon always renders as a panel.
