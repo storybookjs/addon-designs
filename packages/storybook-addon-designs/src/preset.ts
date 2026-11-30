@@ -2,17 +2,14 @@ import { fileURLToPath } from "node:url";
 
 export const managerEntries = (
   entries = [],
-  options: { renderTarget?: "tab" | "panel" } = {},
+  // `renderTarget: "tab"` is accepted but ignored: Storybook 11 has no tab addons.
+  _options: { renderTarget?: "tab" | "panel" } = {},
 ) => {
   return [
     ...entries,
-    options.renderTarget === "tab"
-      ? fileURLToPath(
-          import.meta.resolve("@storybook/addon-designs/register-tab"),
-        )
-      : fileURLToPath(
-          import.meta.resolve("@storybook/addon-designs/register-panel"),
-        ),
+    fileURLToPath(
+      import.meta.resolve("@storybook/addon-designs/register-panel"),
+    ),
   ];
 };
 
