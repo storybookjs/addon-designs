@@ -65,8 +65,8 @@ importers:
         specifier: ^2.0.0
         version: 2.0.1(@types/react@18.3.31)(react@18.3.1)
       '@storybook/addon-docs':
-        specifier: ^0.0.0-0 || ^11.0.0-0
-        version: 11.0.0-rc.2(@types/react@18.3.31)(storybook@11.0.0-rc.3(@types/react@18.3.31)(prettier@3.6.2)(react@18.3.1))
+        specifier: ^0.0.0-0 || ^11.0.0-0 || ^11.1.0-0 || ^11.2.0-0 || ^11.5.0-0 || ^11.6.0-0
+        version: 11.0.0-rc.3(@types/react@18.3.31)(storybook@11.0.0-rc.3(@types/react@18.3.31)(prettier@3.6.2)(react@18.3.1))
       react:
         specifier: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
         version: 18.3.1
@@ -891,15 +891,6 @@ packages:
     resolution: {integrity: sha512-j5rXD4R/4DM5+V991AA9xOnG2Rwu2g3p5TPgu1Eu7apju0NUrLl+Bn/KpWc6wYJtlXqzwz1r+LNV1JeBU4VGvw==}
     cpu: [x64]
     os: [win32]
-
-  '@storybook/addon-docs@11.0.0-rc.2':
-    resolution: {integrity: sha512-452GGATo6Wl47gItyGqmIUE29O90MfmZMjRVx0DBZMXdrW0Z4WwtIukIOfOk45HiSPFQ49lLwH9e+iprNZO9Nw==}
-    peerDependencies:
-      '@types/react': ^18.0.0 || ^19.0.0
-      storybook: ^11.0.0-rc.2
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
 
   '@storybook/addon-docs@11.0.0-rc.3':
     resolution: {integrity: sha512-+Dmx+eaNuWLugiDT0fRiLGz+RGz+OcDumCANVGxxf+5x9V9QgTjEajAK34oMwJeC7Zgb5m3gTzrghabgCpCqRg==}
@@ -2677,17 +2668,6 @@ snapshots:
 
   '@rollup/rollup-win32-x64-msvc@4.64.12':
     optional: true
-
-  '@storybook/addon-docs@11.0.0-rc.2(@types/react@18.3.31)(storybook@11.0.0-rc.3(@types/react@18.3.31)(prettier@3.6.2)(react@18.3.1))':
-    dependencies:
-      '@mdx-js/react': 3.1.1(@types/react@18.3.31)(react@18.3.1)
-      '@storybook/icons': 2.2.0(react@18.3.1)
-      react: 18.3.1
-      react-dom: 18.3.1(react@18.3.1)
-      storybook: 11.0.0-rc.3(@types/react@18.3.31)(prettier@3.6.2)(react@18.3.1)
-      unplugin: 2.3.10
-    optionalDependencies:
-      '@types/react': 18.3.31
 
   '@storybook/addon-docs@11.0.0-rc.3(@types/react@18.3.31)(storybook@11.0.0-rc.3(@types/react@18.3.31)(prettier@3.6.2)(react@18.3.1))':
     dependencies:
