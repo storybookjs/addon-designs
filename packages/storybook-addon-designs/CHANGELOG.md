@@ -1,5 +1,15 @@
 # @storybook/addon-designs
 
+## 13.0.0
+
+### Major Changes
+
+- [#308](https://github.com/storybookjs/addon-designs/pull/308) [`f0b70b3`](https://github.com/storybookjs/addon-designs/commit/f0b70b3903061bdf299b2451da27d8a4731a1dcb) Thanks [@ndelangen](https://github.com/ndelangen)! - Support Storybook 11 and drop Storybook 10. Emotion helpers now come from `storybook/theming/emotion`. Storybook 11 removed tab addons, so `renderTarget: "tab"` is ignored and the addon always renders as a panel.
+
+### Patch Changes
+
+- [#314](https://github.com/storybookjs/addon-designs/pull/314) [`747b9bf`](https://github.com/storybookjs/addon-designs/commit/747b9bfbc689f0ef50d1e86a59defee2be25b1dc) Thanks [@ndelangen](https://github.com/ndelangen)! - Declare the Storybook 11 minor prerelease ranges in the `storybook` and `@storybook/addon-docs` peer dependencies.
+
 ## 12.0.0
 
 ### Major Changes
