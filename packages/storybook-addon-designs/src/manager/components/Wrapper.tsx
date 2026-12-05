@@ -126,8 +126,9 @@ export const Wrapper: FC<Props> = ({ config }) => {
   if (tabs.length === 1) {
     return <div>{tabs[0].content}</div>;
   }
+  const tabsKey = tabs.map((tab) => tab.id).join("\0");
 
-  return <Tabs tabs={tabs} deps={[config]} />;
+  return <Tabs tabs={tabs} deps={[tabsKey]} />;
 };
 
 export default Wrapper;
