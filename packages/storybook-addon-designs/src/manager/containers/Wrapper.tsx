@@ -1,7 +1,7 @@
 /** @jsx jsx */
-import { FC, useEffect, useState } from "react";
+import { FC, useEffect, useMemo, useState } from "react";
 import { jsx } from "storybook/theming/emotion";
-import { useParameter, useStorybookState } from "storybook/manager-api";
+import { useParameter } from "storybook/manager-api";
 
 import { Config } from "../../config";
 import { ParameterName } from "../../constants";
@@ -12,9 +12,29 @@ interface Props {
   active: boolean;
 }
 
+function serializeConfig(value: unknown): string {
+  if (value === undefined) {
+    return "undefined";
+  }
+  if (value === null || typeof value !== "object") {
+    return typeof value === "function" || typeof value === "symbol"
+      ? String(value)
+      : JSON.stringify(value);
+  }
+  if (Array.isArray(value)) {
+    return `[${value.map(serializeConfig).join(",")}]`;
+  }
+  const entries = Object.entries(value)
+    .filter(([, v]) => v !== undefined)
+    .sort(([a], [b]) => a.localeCompare(b));
+  return `{${entries
+    .map(([k, v]) => `${JSON.stringify(k)}:${serializeConfig(v)}`)
+    .join(",")}}`;
+}
+
 export const Wrapper: FC<Props> = ({ active }) => {
-  const state = useStorybookState();
-  const config = useParameter(ParameterName) as Config;
+  const config = useParameter(ParameterName) as Config | Config[] | undefined;
+  const configKey = useMemo(() => serializeConfig(config), [config]);
 
   // Whether the addon panel has been visible to a user with the config.
   const [onceRevealed, setOnceRevealed] = useState(active);
@@ -23,7 +43,7 @@ export const Wrapper: FC<Props> = ({ active }) => {
   // sync `onceRevealed` to `active`.
   useEffect(() => {
     setOnceRevealed(active);
-  }, [config]);
+  }, [configKey]);
 
   // When a user enters the "Design" tab, mark the addon panel "once revealed".
   useEffect(() => {
@@ -40,7 +60,7 @@ export const Wrapper: FC<Props> = ({ active }) => {
     return null;
   }
 
-  return <Pure key={state.storyId} config={config} />;
+  return <Pure key={configKey} config={config} />;
 };
 
 export default Wrapper;
