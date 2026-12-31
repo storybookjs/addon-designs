@@ -47,10 +47,13 @@ function createEmbedURL(encodedURL: string, embedHost: string) {
   const url = new URL(encodedURL);
   url.hostname = url.hostname.replace(/^www\./, "embed.");
   url.searchParams.delete("embed_origin");
-  url.searchParams.set("embed-host", embedHost);
-  for (const [key, value] of url.searchParams) {
-    url.searchParams.delete(key);
-    url.searchParams.set(key.replace(/_/g, "-"), value);
+  for (const [key, value] of [...url.searchParams]) {
+    const normalizedKey = key.replace(/_/g, "-");
+    if (normalizedKey !== key) {
+      url.searchParams.delete(key);
+      url.searchParams.set(normalizedKey, value);
+    }
   }
+  url.searchParams.set("embed-host", embedHost);
   return url.href;
 }
